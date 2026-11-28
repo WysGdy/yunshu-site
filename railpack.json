@@ -4,6 +4,6 @@
     "java": "17"
   },
   "deploy": {
-    "startCommand": "java -jar target/*.jar"
+    "startCommand": "java $JAVA_OPTS -Dserver.port=$PORT -jar target/*.jar"
   }
 }
