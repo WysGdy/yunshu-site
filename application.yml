@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: yunshu-site
+
+
+
+
+  datasource:
+    # 这里读取 Railway 自动注入的环境变量，如果本地跑，就用 H2 的地址
+    url: ${DATABASE_URL:jdbc:h2:mem:testdb}
+    driver-class-name: org.postgresql.Driver # 如果用 MySQL 就填 com.mysql.cj.jdbc.Driver
+    username: ${PGUSER:sa}
+    password: ${PGPASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect # 如果用 MySQL 就填 MySQLDialect
+
+
+  # 邮件发送配置 (QQ 邮箱示例)
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 3130415284@qq.com
+    password: ijmqexoegkgldcha
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
